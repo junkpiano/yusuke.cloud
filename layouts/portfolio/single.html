@@ -1,7 +1,70 @@
 {{- define "main" -}}
 
-{{- /* A custom single template for /portfolio/. Content is driven by front matter params. */ -}}
+{{- /* /portfolio/: PaperMod's own post markup (post-single, post-content), so the theme styles it
+       like any post. The text comes from the page's front matter; no CSS of its own. */ -}}
 
-{{- partial "portfolio/main.html" . -}}
+<article class="post-single">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Params.heroTitle | default .Title }}</h1>
+    {{- with (.Params.tagline | default site.Params.info) }}
+    <div class="post-description">{{ . }}</div>
+    {{- end }}
+  </header>
+
+  <div class="post-content md-content">
+    {{- with where .Params.links "url" "!=" nil }}
+    <p>
+      {{- range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ $l.url | safeURL }}" rel="noopener noreferrer">{{ $l.label | default "Link" }}</a>{{ end }}
+    </p>
+    {{- end }}
+
+    {{- with .Params.highlights }}
+    <ul>
+      {{- range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{- end }}
+
+    {{- .Content }}
+
+    {{- with .Params.projects }}
+    <h2>{{ $.Params.projectsTitle | default "Projects" }}</h2>
+    {{- with $.Params.projectsNote }}<p>{{ . }}</p>{{ end }}
+    {{- range . }}
+    <h3>{{ .title }}</h3>
+    {{- with .meta }}<p><em>{{ . }}</em></p>{{ end }}
+    {{- with .summary }}<p>{{ . }}</p>{{ end }}
+    {{- with .bullets }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+    {{- with .tech }}<p><small>{{ delimit . " · " }}</small></p>{{ end }}
+    {{- with where (where .links "url" "!=" nil) "label" "!=" nil }}
+    <p>
+      {{- range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ $l.url | safeURL }}" rel="noopener noreferrer">{{ $l.label }}</a>{{ end }}
+    </p>
+    {{- end }}
+    {{- end }}
+    {{- end }}
+
+    {{- with .Params.skills }}
+    <h2>{{ $.Params.skillsTitle | default "Skills" }}</h2>
+    <ul>
+      {{- range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{- end }}
+
+    <h2>{{ .Params.writingTitle | default "Recent Writing" }}</h2>
+    <p>{{ .Params.writingNote | default "A few recent posts from this site." }}</p>
+    {{- $posts := where site.RegularPages "Type" "posts" }}
+    {{- $posts = where $posts "Lang" .Lang }}
+    <ul>
+      {{- range first 5 (sort $posts "Date" "desc") }}
+      <li>{{ .Date.Format "2006-01-02" }} <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
+    </ul>
+
+    {{- with .Params.footer }}
+    <hr>
+    {{ . | markdownify }}
+    {{- end }}
+  </div>
+</article>
 
 {{- end -}}
