@@ -1,29 +1,18 @@
 {{- define "main" -}}
 
 {{- /* /portfolio/: PaperMod's own post markup (post-single, post-content), so the theme styles it
-       like any post. The text comes from the page's front matter; no CSS of its own. */ -}}
+       like any post. The text comes from the page's front matter; no CSS of its own. Who Yusuke
+       is (tagline, links, highlights) is on the home page, so it is not repeated here. */ -}}
 
 <article class="post-single">
   <header class="post-header">
-    <h1 class="post-title">{{ .Params.heroTitle | default .Title }}</h1>
-    {{- with (.Params.tagline | default site.Params.info) }}
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{- with .Description }}
     <div class="post-description">{{ . }}</div>
     {{- end }}
   </header>
 
   <div class="post-content md-content">
-    {{- with where .Params.links "url" "!=" nil }}
-    <p>
-      {{- range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ $l.url | safeURL }}" rel="noopener noreferrer">{{ $l.label | default "Link" }}</a>{{ end }}
-    </p>
-    {{- end }}
-
-    {{- with .Params.highlights }}
-    <ul>
-      {{- range . }}<li>{{ . }}</li>{{ end }}
-    </ul>
-    {{- end }}
-
     {{- .Content }}
 
     {{- with .Params.projects }}
