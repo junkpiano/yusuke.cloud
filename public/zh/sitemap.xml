@@ -1679,5 +1679,27 @@
                 hreflang="zh"
                 href="https://yusuke.cloud/zh/series/"
                 />
+  </url><url>
+    <loc>https://yusuke.cloud/zh/gallery/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="de"
+                href="https://yusuke.cloud/de/gallery/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://yusuke.cloud/gallery/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ja"
+                href="https://yusuke.cloud/ja/gallery/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh"
+                href="https://yusuke.cloud/zh/gallery/"
+                />
   </url>
 </urlset>
