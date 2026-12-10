@@ -9,6 +9,12 @@
   {{- end -}}
 {{- end -}}
 
+{{- if eq .Type "gallery" -}}
+  {{- with resources.Get "css/gallery.css" -}}
+  <style>{{ (. | minify).Content | safeCSS }}</style>
+  {{- end -}}
+{{- end -}}
+
 <!-- Mermaid Diagrams -->
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 <script>
